@@ -24,7 +24,11 @@ export function createServer() {
         sendJson(response, { status: 200, headers: {}, body: { status: 'ok' } });
         return;
       }
-
+      if (request.method === 'DELETE' && url.pathname === '/api/clues/clue-1') {
+        response.writeHead(204);
+        response.end();
+        return;
+      }
       let operation;
       let input;
       if (request.method === 'GET' && url.pathname === '/api/clues') {
