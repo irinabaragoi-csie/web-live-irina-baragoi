@@ -14,9 +14,21 @@ export async function handleApplicationRequest(request, response, url) {
 
   const greetingPrefix = '/api/greetings/';
   if (request.method === 'GET' && url.pathname.startsWith(greetingPrefix)) {
-    // TODO: handle GET /api/greetings/<name> by decoding the final path
-    // segment, trimming it, and returning the documented JSON response.
-    return false;
+        // Extragem partea de după /api/greetings/ și acceptăm un singur segment.
+    const segment = url.pathname.slice(greetingPrefix.length);
+    if (segment.includes('/')) return false;
+
+    // Transformăm %20 în spațiu, apoi eliminăm spațiile de la capete.
+    const name = decodeURIComponent(segment).trim();
+
+    if (!name) {
+      sendJson(response, 400, { error: 'name_required' });
+       // La testul cu %20%20, fără acest return, codul ajungea la răspunsul 200 după ce trimisese deja 400.
+      return true;
+    }
+
+    sendJson(response, 200, { message: `Hello, ${name}!`, source: 'path' });
+    return true;
   }
 
   if (request.method === 'POST' && url.pathname === '/api/echo') {
