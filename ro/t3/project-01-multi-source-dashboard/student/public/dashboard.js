@@ -8,7 +8,7 @@ export async function loadDashboard({ fetchImpl = fetch, render }) {
   const paths = [
     "/data/profile.json",
     "/data/tasks.json",
-    "/data/notices-missing.json",
+    "/data/notices.json",
   ];
 
   try {
@@ -17,12 +17,11 @@ export async function loadDashboard({ fetchImpl = fetch, render }) {
       const response = await fetchImpl(path);
 
       // Cerința 4: verificăm răspunsul HTTP.
-      // EXPERIMENT: dezactivăm verificarea HTTP pentru a reproduce defectul.
-      // if (!response.ok) {
-      //   throw new Error(
-      //     `request failed: ${path} (${response.status})`
-      //   );
-      // }
+      if (!response.ok) {
+        throw new Error(
+          `request failed: ${path} (${response.status})`
+        );
+      }
 
       // Transformăm răspunsul HTTP în date JavaScript.
       return response.json();
