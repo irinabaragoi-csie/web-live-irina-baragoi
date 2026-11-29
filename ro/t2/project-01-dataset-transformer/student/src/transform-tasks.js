@@ -5,9 +5,6 @@ export function transformTasks(tasks, options = {}) {
     throw new TypeError('tasks trebuie să fie un tablou');
   }
 
-  // TEST TEMPORAR: sortarea directă a tabloului original.
-  tasks.sort((a, b) => b.estimate - a.estimate);
-
   // Preluăm filtrele. Dacă lipsesc, folosim valorile implicite.
   const { owner = null, minimumEstimate = 0 } = options;
 
