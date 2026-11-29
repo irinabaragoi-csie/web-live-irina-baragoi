@@ -31,13 +31,13 @@ export async function fetchWithPolicy(url, options = {}) {
     clearTimer = clearTimeout,
   } = options;
 
-let lastError;
+  let lastError;
 
-    // EXPERIMENT: controller creat o singură dată și reutilizat greșit.
+  // Cerința 2: executăm cel mult retries + 1 încercări.
+  for (let attempt = 1; attempt <= retries + 1; attempt++) {
+
+    // Cerința 3: creăm un controller nou la fiecare încercare.
     const controller = createController();
-
-    // Cerința 2: executăm cel mult retries + 1 încercări.
-    for (let attempt = 1; attempt <= retries + 1; attempt++) {
 
     // Cerința 4: anulăm cererea dacă depășește timeoutul.
     const timer = setTimer(() => {
