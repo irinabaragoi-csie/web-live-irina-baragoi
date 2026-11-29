@@ -1,3 +1,24 @@
+
+function isValidCalendarDate(value) {
+  // Extragem partea calendaristică YYYY-MM-DD.
+  const datePart = value.slice(0, 10);
+
+  // Verificăm formatul componentei calendaristice.
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(datePart)) {
+    return false;
+  }
+
+  // Interpretăm ziua la miezul nopții UTC.
+  const timestamp = Date.parse(`${datePart}T00:00:00Z`);
+
+  if (Number.isNaN(timestamp)) {
+    return false;
+  }
+
+  // Respingem datele normalizate automat de JavaScript.
+  return new Date(timestamp).toISOString().slice(0, 10) === datePart;
+}
+
 export function normalizeEvents(events) {
   // Cerința 1: verificăm dacă intrarea este un tablou.
   if (!Array.isArray(events)) {
@@ -24,6 +45,7 @@ export function normalizeEvents(events) {
         typeof event.id !== 'string' ||
         typeof event.occurredAt !== 'string' ||
         Number.isNaN(Date.parse(event.occurredAt)) ||
+        !isValidCalendarDate(event.occurredAt) ||
         typeof event.active !== 'boolean' ||
         typeof event.durationMs !== 'number' ||
         !Number.isFinite(event.durationMs)) {
