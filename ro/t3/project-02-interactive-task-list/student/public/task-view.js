@@ -85,8 +85,8 @@ export function bindTaskEvents({ form, list, onAdd, onToggle, onDelete }) {
       return;
     }
 
-    // EXPERIMENT: încercăm să citim ID-ul din currentTarget.
-    const id = event.currentTarget.dataset.taskId;
+    // Cerința 5: identificăm ID-ul sarcinii din rândul corect.
+    const id = row.dataset.taskId;
 
     // Cerința 6: bifăm sau debifăm sarcina.
     if (actionElement.dataset.action === "toggle") {
