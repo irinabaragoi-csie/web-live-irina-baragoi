@@ -23,6 +23,19 @@ export function transformTasks(tasks, options = {}) {
     estimate: task.estimate,
   }));
 
+// Depanare T2 P1:
+// Am reprodus o eroare TypeError folosind tasks.sort()
+// pe un tablou protejat prin Object.freeze().
+//
+// Commit reproducere:
+// https://github.com/irinabaragoi-csie/web-live-irina-baragoi/commit/5f03fed646723d82e908075e56f0aa32496ce11f
+//
+// Commit remediere:
+// https://github.com/irinabaragoi-csie/web-live-irina-baragoi/commit/521047ddc8210d1ad05b9f0db32950e81db50fd8
+//
+// Soluție: sortăm tabloul nou creat prin map(),
+// fără să modificăm datele originale.
+
   // Task 4: sortăm descrescător după estimare,
   // apoi crescător, după id în caz de egalitate.
   transformedTasks.sort((a, b) =>
