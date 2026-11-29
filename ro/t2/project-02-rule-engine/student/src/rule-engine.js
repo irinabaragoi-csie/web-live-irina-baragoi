@@ -62,8 +62,8 @@ export function compileRule(definition) {
 
     // Soluție: every() returnează un boolean și scurtcircuitează evaluarea.
     if (type === 'all') {
-  return (record) =>
-    predicates.every((predicate) => predicate(record));
+      return (record) =>
+        predicates.every((predicate) => predicate(record));
 }
 
     return (record) =>
