@@ -64,7 +64,7 @@ export function compileRule(definition) {
     if (type === 'all') {
       return (record) =>
         predicates.every((predicate) => predicate(record));
-}
+    }
 
     return (record) =>
       predicates.some((predicate) => predicate(record));
