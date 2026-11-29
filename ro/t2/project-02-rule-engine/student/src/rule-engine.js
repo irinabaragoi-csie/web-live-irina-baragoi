@@ -50,7 +50,7 @@ export function compileRule(definition) {
 
     if (type === 'all') {
   return (record) =>
-    predicates.forEach((predicate) => predicate(record));
+    predicates.every((predicate) => predicate(record));
 }
 
     return (record) =>
