@@ -44,15 +44,13 @@ export function handleSubmission(input, ui) {
 
   // Cerinta 9: daca exista erori, le afisam si mutam
   // focusul pe sumar, fara sa trimitem formularul.
-  
-  if (Object.keys(errors).length > 0) {
-  ui.setErrors(errors);
 
-  // EXPERIMENT: dezactivam temporar mutarea focusului.
-  // ui.focusSummary();
+if (Object.keys(errors).length > 0) {
+    ui.setErrors(errors);
+    ui.focusSummary();
 
-  return { ok: false, errors };
-}
+    return { ok: false, errors };
+  }
 
   // Cerinta 10: daca datele sunt valide, stergem erorile.
   ui.setErrors({});
