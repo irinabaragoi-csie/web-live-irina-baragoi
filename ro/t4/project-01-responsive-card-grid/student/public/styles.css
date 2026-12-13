@@ -165,9 +165,7 @@ select:focus-visible {
 
 /* Cerinta 12: eliminam tranzitiile la reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  .card a {
     transition: none;
   }
 }
