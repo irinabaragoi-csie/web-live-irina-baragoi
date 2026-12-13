@@ -8,4 +8,167 @@
   --radius: 0.75rem;
 }
 
-/* TODO: reconstruct the responsive layout described in visual-spec.md. */
+
+/* Cerinta 1: modelul de dimensionare si stilul general */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+/* Cerinta 2: continut centrat, cu latime maxima de 72rem */
+.site-header,
+main {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: var(--space);
+}
+
+/* Cerinta 3: antetul si filtrele folosesc Flexbox */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space);
+  padding-block: calc(var(--space) * 2);
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 2rem;
+  overflow-wrap: anywhere;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) / 2);
+}
+
+.filters select,
+.filters button {
+  font: inherit;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) / 2);
+}
+
+.filters select {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.filters button {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--surface);
+  cursor: pointer;
+}
+
+main {
+  padding-bottom: calc(var(--space) * 2);
+}
+
+/* Cerinta 4: Grid cu o coloana pe ecranele inguste */
+.card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.card-grid > li {
+  display: flex;
+  min-width: 0;
+}
+
+/* Cerinta 5: carduri cu Flexbox si dimensiuni flexibile */
+.card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--space);
+  gap: var(--space);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* Cerinta 6: zona media pastreaza proportia 16:9 */
+.card-media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: calc(var(--radius) / 2);
+  background: linear-gradient(135deg, #dceaff, #89b5ed);
+}
+
+/* Cerinta 7: textele lungi se incadreaza in card */
+.card h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.card p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Cerinta 8: linkurile raman la baza cardurilor */
+.card a {
+  margin-top: auto;
+  align-self: flex-start;
+  color: var(--accent);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+  transition: color 0.2s ease;
+}
+
+.card a:hover {
+  color: var(--ink);
+}
+
+/* Cerinta 9: focus vizibil pentru navigarea cu tastatura */
+a:focus-visible,
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Cerinta 10: doua coloane de la 40rem */
+@media (min-width: 40rem) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Cerinta 11: patru coloane de la 64rem */
+@media (min-width: 64rem) {
+  .card-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Cerinta 12: eliminam tranzitiile la reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none;
+  }
+}
+
