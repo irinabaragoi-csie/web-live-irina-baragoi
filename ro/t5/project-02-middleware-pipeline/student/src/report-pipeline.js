@@ -80,11 +80,11 @@ export function createReportPipeline({
       );
     }
 
-      // EXPERIMENT: delegam inainte de instalarea listenerilor.
-    next();
-
+    // Cerinta 5: listenerii sunt instalati inainte de next().
     response.once("finish", onFinish);
     response.once("close", onClose);
+
+    return next();
   }
 
   // Cerinta 6: acceptam numai application/json.
