@@ -1,3 +1,17 @@
+
+/*
+ * T5 P3 - Diagnosticarea implementarii initiale.
+ *
+ * Defecte existente in codul furnizat:
+ * 1. Intalnirea inexistenta produce timeout.
+ * 2. Invitatia deja acceptata returneaza HTTP 200.
+ * 3. Citirea returneaza obiectul fara anvelopa data.
+ * 4. Sortarea descrescatoare este ignorata.
+ *
+ * Verificare initiala: 4 teste Objective esuate.
+ * Comportamentele defecte au fost verificate prin HTTP.
+ */
+
 import { Router } from "express";
 
 export function createMeetingRouter({ store }) {
