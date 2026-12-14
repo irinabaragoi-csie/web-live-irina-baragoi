@@ -59,8 +59,7 @@ export function createTaskRouter({ repository }) {
     // Validam structura si campurile primite.
     if (!isPlainObject(body) ||
         Object.keys(body).some(key => key !== "title")) {
-    // EXPERIMENT: eliminam temporar return.
-       sendError(
+       return sendError(
         response, 400, "validation_failed",
         "Corpul trebuie să conțină doar câmpul title"
       );
