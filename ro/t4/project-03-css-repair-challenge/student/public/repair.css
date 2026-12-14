@@ -1,3 +1,24 @@
 @layer repair {
-  /* TODO: add only the targeted cascade and layout repairs described in spec.md. */
+  /* 1. Navigatie in flux, cu randuri flexibile */
+  nav{position:static;height:auto;flex-wrap:wrap;}
+
+  /* 2. Layout: o coloana pe mobil */
+  main{display:grid;grid-template-columns:minmax(0,1fr);}
+  aside{width:auto;}
+  .cards{display:grid;grid-template-columns:minmax(0,1fr);}
+
+  /* 3. Carduri fara text decupat */
+  .cards article{width:auto;height:auto;overflow:visible;}
+
+  /* 4. Culori lizibile pentru notificare */
+  .notice{color:#172033;background:#dce9ff;}
+
+  /* 5. Buton si focus vizibil */
+  button{flex:0 0 auto;min-width:max-content;}
+  button:focus-visible{outline:3px solid #175cd3;outline-offset:3px;}
+
+  /* 6. Sidebar si continut de la 48rem */
+  @media (min-width:48rem) {
+    main{grid-template-columns:minmax(12rem,1fr) minmax(0,3fr);}
+  }
 }
