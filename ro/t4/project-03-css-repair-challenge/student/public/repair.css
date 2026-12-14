@@ -1,3 +1,17 @@
+/* Ordine inversata: 4/5; refacuta: 5/5.
+ * Defect: https://github.com/irinabaragoi-csie/web-live-irina-baragoi/commit/63133b5871e39965bb1c85df23ebf310d5465da0
+ * Fix: https://github.com/irinabaragoi-csie/web-live-irina-baragoi/commit/da299519b95023316fe47d1ecac679b52f464975
+ */
 @layer repair {
-  /* TODO: add only the targeted cascade and layout repairs described in spec.md. */
+  nav{position:static;height:auto;flex-wrap:wrap;}
+  main{display:grid;grid-template-columns:minmax(0,1fr);}
+  aside{width:auto;}
+  .cards{display:grid;grid-template-columns:minmax(0,1fr);}
+  .cards article{width:auto;height:auto;overflow:visible;}
+  .notice{color:#172033;background:#dce9ff;}
+  button{flex:0 0 auto;min-width:max-content;}
+  button:focus-visible{outline:3px solid #175cd3;outline-offset:3px;}
+  @media (min-width:48rem) {
+    main{grid-template-columns:minmax(12rem,1fr) minmax(0,3fr);}
+  }
 }
