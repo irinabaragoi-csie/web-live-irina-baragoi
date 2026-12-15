@@ -1,30 +1,31 @@
-/*
- * T6 P3 - Diagnosticarea implementarii initiale
- *
- * Defecte identificate in codul furnizat:
- *
- * 1. Campul code nu este obligatoriu sau unic.
- * 2. Formatul code nu este validat.
- * 3. guestName permite valori goale.
- * 4. seats nu este limitat la intregi intre 1 si 8.
- * 5. Spatiile marginale nu sunt eliminate.
- * 6. createReservation returneaza instanta Sequelize.
- * 7. Lipsa await permite erorilor asincrone sa
- *    ocoleasca blocul catch local.
- *
- * Acest commit pastreaza implementarea defecta,
- * pentru documentarea investigatiei initiale.
- */
-
 import { UniqueConstraintError, ValidationError } from "sequelize";
-import { PersistenceConflictError, PersistenceValidationError } from "./errors.js";
 
-export function createReservation(Reservation, input) {
+import {
+  PersistenceConflictError,
+  PersistenceValidationError,
+} from "./errors.js";
+
+// Cerinta 5: asteptam finalizarea salvarii in baza de date.
+export async function createReservation(Reservation, input) {
   try {
-    return Reservation.create(input);
+    const reservation = await Reservation.create(input);
+
+    // Cerinta 6: returnam obiect simplu, nu instanta ORM.
+    return reservation.get({ plain: true });
+
   } catch (error) {
-    if (error instanceof UniqueConstraintError) throw new PersistenceConflictError();
-    if (error instanceof ValidationError) throw new PersistenceValidationError();
+
+    // Cerinta 7: cod duplicat - conflict HTTP 409.
+    if (error instanceof UniqueConstraintError) {
+      throw new PersistenceConflictError();
+    }
+
+    // Cerinta 8: date invalide - eroare HTTP 400.
+    if (error instanceof ValidationError) {
+      throw new PersistenceValidationError();
+    }
+
+    // Cerinta 9: pastram erorile neasteptate.
     throw error;
   }
 }
