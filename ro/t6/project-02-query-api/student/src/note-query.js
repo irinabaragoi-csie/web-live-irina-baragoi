@@ -86,9 +86,10 @@ export function buildNoteQuery(query = {}) {
     };
   }
 
-  // EXPERIMENT: eliminam criteriul secundar id ASC.
+  // Cerinta 5: sortare determinista.
+  // ID-ul departajeaza inregistrarile cu valori egale.
   const allowedSorts = {
-    updated_desc: [["updatedAt", "DESC"]],
+    updated_desc: [["updatedAt", "DESC"], ["id", "ASC"]],
     updated_asc: [["updatedAt", "ASC"], ["id", "ASC"]],
     title_asc: [["title", "ASC"], ["id", "ASC"]],
   };
