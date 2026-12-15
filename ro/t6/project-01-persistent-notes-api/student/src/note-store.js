@@ -115,10 +115,10 @@ export function createNoteStore({ storage, logging = false }) {
       return note ? toPlain(note) : null;
     },
 
-    // EXPERIMENT: eliminam await din interiorul try/catch.
+    // REMEDIERE: await permite interceptarea erorii in catch.
     async create({ title, body = "", archived = false }) {
       try {
-        return Note.create({
+        return await Note.create({
           title,
           body,
           archived,
