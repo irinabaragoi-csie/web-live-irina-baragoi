@@ -76,14 +76,19 @@ export async function bookSeats(
         transaction,
       });
 
-      // EXPERIMENT: auditul nu primeste optiunea transaction.
-      await BookingAudit.create({
+      // Cerinta 10: salvam auditul in aceeasi tranzactie.
+      await BookingAudit.create(
+       {
         bookingId: booking.id,
         eventId,
         attendeeId,
         seats,
         action: "created",
-      });
+      },
+      {
+        transaction,
+      }
+      );
 
       // Cerinta 11: returnam obiecte simple.
       // Rezultatul este disponibil dupa confirmarea tranzactiei.
