@@ -1,33 +1,13 @@
-import React, { useEffect, useState } from "react";
 
-// EXPERIMENT: pastram inutil locurile ramase in stare.
+import React from "react";
+
+// Cerinta 2: afisam capacitatea atelierului.
+// Locurile ramase sunt calculate direct din props.
 export default function CapacitySummary({
   usedSeats,
   capacity,
 }) {
-
-  // Starea dubleaza o valoare care poate fi calculata.
-  const [remainingSeats, setRemainingSeats] = useState(
-    capacity - usedSeats
-  );
-
-  // Efectul sincronizeaza ulterior valoarea derivata.
-  useEffect(() => {
-    const correctValue = capacity - usedSeats;
-
-    // Diagnostic: surprindem valoarea veche.
-    if (remainingSeats !== correctValue) {
-      console.log("STALE_REMAINING_SEATS", {
-        displayed: remainingSeats,
-        correct: correctValue,
-        capacity,
-        usedSeats,
-      });
-    }
-
-    setRemainingSeats(correctValue);
-
-  }, [capacity, usedSeats]);
+  const remainingSeats = capacity - usedSeats;
 
   return (
     <p role="status">
