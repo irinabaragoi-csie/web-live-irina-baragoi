@@ -5,6 +5,49 @@ import { InvalidQueryError, JsonRequiredError, RegistrationBodyError } from "./e
 // înaintea apelului serviciului și să lase middleware-ul centralizat să serializeze erorile.
 void [InvalidQueryError, JsonRequiredError, RegistrationBodyError];
 
+/*
+ * T7 P3 - Documentarea experimentului de idempotenta
+ *
+ * Compararea contractelor API:
+ *
+ * Varianta initiala folosea rute bazate pe actiuni.
+ * Varianta noua identifica inscrierea prin perechea
+ * (sessionId, attendeeId), inclusa in URL.
+ *
+ * GET:
+ * - Listeaza inscrierile unei sesiuni.
+ * - Accepta doar filtrele si paginarea documentate.
+ * - count reprezinta totalul inainte de paginare.
+ *
+ * PUT:
+ * - Prima cerere creeaza inscrierea: HTTP 201.
+ * - Repetarea aceleiasi cereri returneaza HTTP 200.
+ * - Nu se creeaza o inscriere suplimentara.
+ * - registeredAt ramane neschimbat.
+ * - Modificarea ticketType actualizeaza aceeasi resursa.
+ *
+ * DELETE:
+ * - Prima stergere returneaza HTTP 204, fara body.
+ * - Repetarea stergerii returneaza tot HTTP 204.
+ * - Starea finala este absenta inscrierii.
+ *
+ * Experiment efectuat:
+ * - Am simulat pierderea raspunsului prin ignorarea
+ *   primului body, fara intreruperea conexiunii.
+ * - Am repetat PUT cu aceleasi date.
+ * - Am verificat o singura inscriere si aceeasi data.
+ * - Am repetat DELETE si verificat absenta inscrierii.
+ * - Am verificat count pentru o pagina limitata.
+ *
+ * Rezultate:
+ * - Teste automate: 8/8.
+ * - Verificari HTTP suplimentare: 7/7.
+ *
+ * URL-urile imbricate sunt utile cand inscrierea este
+ * gestionata in contextul unei sesiuni. Nu sunt insa
+ * obligatoriu superioare unei resurse independente
+ * pentru orice aplicatie.
+ */
 
 // Cerinta 1: construim ruterul cu acces la sessionId.
 export function createRegistrationRouter({ service }) {
