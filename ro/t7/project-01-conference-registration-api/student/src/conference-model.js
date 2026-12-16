@@ -110,12 +110,14 @@ export function defineConferenceModel(sequelize) {
     onDelete: "CASCADE",
   });
 
-// EXPERIMENT: inversam intentionat cheile asocierii.
+// Cerinta 4: asocierea inversa multi-la-multi.
+// foreignKey identifica modelul sursa (Attendee).
+// otherKey identifica modelul tinta (Session).
 Attendee.belongsToMany(Session, {
   through: Registration,
   as: "sessions",
-  foreignKey: "sessionId",
-  otherKey: "attendeeId",
+  foreignKey: "attendeeId",
+  otherKey: "sessionId",
   onDelete: "CASCADE",
 });
 
