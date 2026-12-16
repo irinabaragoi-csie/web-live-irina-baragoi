@@ -175,11 +175,11 @@ export default function ReadingQueue({
   });
 
 
-  // EXPERIMENT: includem inutil filter in dependente.
-  // Schimbarea filtrului va declansa o noua scriere.
+  // Cerinta 9: sincronizam lista completa cu storage.
+  // Persistenta depinde de items, nu de filtrul de afisare.
     useEffect(() => {
     storage.setItem(STORAGE_KEY, JSON.stringify(items));
-    }, [items, storage, filter]);
+  }, [items, storage]);
 
 
   // Cerinta 10: adaugam o carte fara sa modificam
