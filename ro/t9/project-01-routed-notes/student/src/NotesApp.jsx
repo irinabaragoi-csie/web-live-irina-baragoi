@@ -156,8 +156,7 @@ function NoteForm({ store, note }) {
 
 // Cerinta 8 - Identificarea notitei din URL
 function EditNote({ store }) {
-  const params = useParams();
-  const [noteId] = useState(params.noteId);
+  const { noteId } = useParams();
   const note = store.get(noteId);
 
   if (!note) {
