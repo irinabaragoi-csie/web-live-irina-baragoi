@@ -35,6 +35,11 @@ export default function NotesWorkspace({ api }) {
           signal: controller.signal
         });
 
+        // Cerinta 4 - Ignorarea raspunsurilor invechite
+        if (latestRequest.current !== controller) {
+          return;
+        }
+
         setNotes(data);
 
         // Pastram selectia doar daca notita mai exista
