@@ -59,6 +59,11 @@ export function createProductionApp({
       return next();
     }
 
+    // Excludem fisierele lipsa care au extensie
+    if (extname(request.path) !== "") {
+      return next();
+    }
+
     // Cerinta 6 - Livrarea paginii pentru ruta React
     requestLog.push("spa-fallback");
 
