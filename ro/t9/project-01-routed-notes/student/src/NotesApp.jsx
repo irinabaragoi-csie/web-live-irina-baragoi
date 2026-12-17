@@ -1,10 +1,222 @@
 import React, { useState } from "react";
-import { Link, Navigate, Route, Routes, useNavigate, useParams } from "react-router-dom";
+import {
+  Link,
+  Navigate,
+  Route,
+  Routes,
+  useNavigate,
+  useParams
+} from "react-router-dom";
 
-// Păstrați aceste primitive de ruter/formular: aplicația finalizată trebuie să derive pagina și
-// identitatea notiței din URL, păstrând local valorile editabile.
-// void [useState, Link, Navigate, useNavigate, useParams];
+// Cerinta 1 - Afisarea listei de notite
+function NotesList({ store }) {
+  const notes = store.list();
 
-export default function NotesApp({ store: _store }) {
-  return <Routes><Route path="*" element={<main><h1>Notițele cu rutare nu sunt implementate</h1><p role="status">Adăugați rutele și formularul comun pentru notițe descris în spec.md.</p></main>} /></Routes>;
+  return (
+    <main>
+      <h1>Notițe</h1>
+
+      <Link to="/notes/new">Notiță nouă</Link>
+
+      {notes.length === 0 ? (
+        <p>Nu există notițe.</p>
+      ) : (
+        <ul>
+          {notes.map((note) => (
+            <li key={note.id}>
+              <Link to={`/notes/${note.id}`}>
+                {note.title}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </main>
+  );
+}
+
+// Cerinta 2 - Tratarea unei notite inexistente
+function NoteNotFound() {
+  return (
+    <main>
+      <h1>Notița nu a fost găsită</h1>
+      <Link to="/notes">Înapoi la notițe</Link>
+    </main>
+  );
+}
+
+// Cerinta 3 - Afisarea detaliilor unei notite
+function NoteDetails({ store }) {
+  const params = useParams();
+  const [noteId] = useState(params.noteId);
+  const note = store.get(noteId);
+
+  if (!note) {
+    return <NoteNotFound />;
+  }
+
+  return (
+    <main>
+      <h1>{note.title}</h1>
+      <p>{note.body}</p>
+
+      <nav>
+        <Link to={`/notes/${noteId}/edit`}>
+          Editează notița
+        </Link>
+
+        {" | "}
+
+        <Link to="/notes">Înapoi la notițe</Link>
+      </nav>
+    </main>
+  );
+}
+
+// Cerinta 4 - Formular comun pentru creare si editare
+function NoteForm({ store, note }) {
+  const navigate = useNavigate();
+
+  const [title, setTitle] = useState(note?.title ?? "");
+  const [body, setBody] = useState(note?.body ?? "");
+  const [error, setError] = useState("");
+
+  // Cerinta 5 - Validarea si salvarea datelor
+  function handleSubmit(event) {
+    event.preventDefault();
+
+    const input = {
+      title: title.trim(),
+      body: body.trim()
+    };
+
+    if (input.title === "") {
+      setError("Titlul este obligatoriu.");
+      return;
+    }
+
+    let savedNote;
+
+    if (note) {
+      savedNote = store.update(note.id, input);
+    } else {
+      savedNote = store.create(input);
+    }
+
+    if (!savedNote) {
+      setError("Notița nu a putut fi salvată.");
+      return;
+    }
+
+    // Cerinta 6 - Inlocuirea formularului in istoric
+    navigate(`/notes/${savedNote.id}`, {
+      replace: true
+    });
+  }
+
+  return (
+    <main>
+      <h1>
+        {note ? "Editează notița" : "Notiță nouă"}
+      </h1>
+
+      <form onSubmit={handleSubmit}>
+        <label>
+          Titlu
+          <input
+            value={title}
+            onChange={(event) => {
+              setTitle(event.target.value);
+              setError("");
+            }}
+          />
+        </label>
+
+        <label>
+          Conținut
+          <textarea
+            value={body}
+            onChange={(event) => setBody(event.target.value)}
+          />
+        </label>
+
+        {error && <p role="alert">{error}</p>}
+
+        <button type="submit">
+          Salvează notița
+        </button>
+
+        {/* Cerinta 7 - Anularea fara modificarea datelor */}
+        <Link to={note ? `/notes/${note.id}` : "/notes"}>
+          Anulează
+        </Link>
+      </form>
+    </main>
+  );
+}
+
+// Cerinta 8 - Identificarea notitei din URL
+function EditNote({ store }) {
+  const { noteId } = useParams();
+  const note = store.get(noteId);
+
+  if (!note) {
+    return <NoteNotFound />;
+  }
+
+  // Reinitializam formularul la schimbarea notitei
+  return (
+    <NoteForm
+      key={noteId}
+      store={store}
+      note={note}
+    />
+  );
+}
+
+// Cerinta 9 - Tratarea rutelor necunoscute
+function PageNotFound() {
+  return (
+    <main>
+      <h1>Pagina nu a fost găsită</h1>
+      <Link to="/notes">Înapoi la notițe</Link>
+    </main>
+  );
+}
+
+// Cerinta 10 - Definirea rutelor aplicatiei
+export default function NotesApp({ store }) {
+  return (
+    <Routes>
+      <Route
+        path="/"
+        element={<Navigate to="/notes" replace />}
+      />
+
+      <Route
+        path="/notes"
+        element={<NotesList store={store} />}
+      />
+
+      <Route
+        path="/notes/new"
+        element={<NoteForm store={store} />}
+      />
+
+      <Route
+        path="/notes/:noteId"
+        element={<NoteDetails store={store} />}
+      />
+
+      <Route
+        path="/notes/:noteId/edit"
+        element={<EditNote store={store} />}
+      />
+
+      <Route
+        path="*"
+        element={<PageNotFound />}
+      />
+    </Routes>
+  );
 }
