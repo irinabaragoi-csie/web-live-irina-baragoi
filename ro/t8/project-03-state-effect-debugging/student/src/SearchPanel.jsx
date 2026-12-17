@@ -48,6 +48,11 @@ export default function SearchPanel({
           signal: controller.signal
         });
 
+    // Cerinta 4 - Ignorarea raspunsurilor invechite
+      if (!active) {
+        return;
+     }
+
         setRequest({
           status: "success",
           results: results,
