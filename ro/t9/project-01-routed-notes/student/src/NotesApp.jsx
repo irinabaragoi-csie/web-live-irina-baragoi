@@ -47,8 +47,7 @@ function NoteNotFound() {
 
 // Cerinta 3 - Afisarea detaliilor unei notite
 function NoteDetails({ store }) {
-  const params = useParams();
-  const [noteId] = useState(params.noteId);
+  const { noteId } = useParams();
   const note = store.get(noteId);
 
   if (!note) {
@@ -157,7 +156,8 @@ function NoteForm({ store, note }) {
 
 // Cerinta 8 - Identificarea notitei din URL
 function EditNote({ store }) {
-  const { noteId } = useParams();
+  const params = useParams();
+  const [noteId] = useState(params.noteId);
   const note = store.get(noteId);
 
   if (!note) {
