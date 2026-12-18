@@ -8,8 +8,7 @@ const WorkshopDispatchContext = createContext(null);
 function createInitialState(initialState) {
   return {
     track: initialState?.track ?? "all",
-    savedIds: [...new Set(initialState?.savedIds ?? [])],
-    search: ""
+    savedIds: [...new Set(initialState?.savedIds ?? [])]
   };
 }
 
@@ -18,11 +17,6 @@ export function workshopReducer(state, action) {
   switch (action.type) {
 
     // Selectarea pistei atelierului
-        case "search/changed":
-      return {
-        ...state,
-        search: action.search
-      };
     case "track/selected":
       return {
         ...state,
