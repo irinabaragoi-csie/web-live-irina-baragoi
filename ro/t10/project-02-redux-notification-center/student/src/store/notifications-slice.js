@@ -66,7 +66,11 @@ const notificationsSlice = createSlice({
     });
 
     builder.addCase(refreshNotifications.fulfilled, (state, action) => {
-
+      // Ignoram rezultatul unei cereri vechi
+      if (state.refreshRequestId !== action.meta.requestId) {
+        return;
+      }
+      
       notificationsAdapter.setAll(state, action.payload);
       state.refreshStatus = "succeeded";
       state.refreshRequestId = null;
