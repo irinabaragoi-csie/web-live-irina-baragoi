@@ -52,8 +52,8 @@ export function corsForTrustedOrigin({ trustedOrigins }) {
       return next();
     }
 
-    // Experiment de depanare - verificare incorecta prin sufix.
-    if (!origin.endsWith("example.test")) {
+    // Respingem originile care nu apar in lista permisa.
+    if (!trustedOrigins.has(origin)) {
       return response.status(403).json({
         error: {
           code: "origin_forbidden",
@@ -151,3 +151,45 @@ export function renderProfileCard(profile) {
 
   return `<article><img src="${src}"><h2>${escapeText(profile.name)}</h2><p>${escapeText(profile.biography)}</p></article>`;
 }
+
+/*
+ * Depanare / extensie - Validarea originii CORS
+ *
+ * Ramura experimentala: t11-p3-debug-cors
+ *
+ * Commit implementare corecta: f0c33cb
+ * Commit cu greseala intentionata: a2137e0
+ *
+ * Am inlocuit temporar verificarea exacta a originii
+ * cu o verificare bazata pe sufix, folosind metoda endsWith.
+ *
+ * Rezultatele experimentului izolat:
+ *
+ * https://app.example.test
+ * - Verificare prin sufix: true
+ * - Verificare exacta: true
+ *
+ * https://notexample.test
+ * - Verificare prin sufix: true
+ * - Verificare exacta: false
+ *
+ * Explicatie:
+ * Verificarea prin sufix accepta inclusiv domenii diferite
+ * care se termina cu aceeasi secventa de caractere.
+ * Astfel, o origine care nu apartine listei de incredere
+ * poate fi acceptata incorect.
+ *
+ * Dupa introducerea greselii, doar 1 din cele 3 teste
+ * de regresie a trecut.
+ *
+ * Remediere:
+ * Am restaurat verificarea exacta prin trustedOrigins.has,
+ * care compara originea completa, inclusiv protocolul,
+ * numele gazdei si portul.
+ *
+ * Rezultate dupa remediere:
+ * - Baseline: 3/3
+ * - Objective: 6/6
+ * - Regression: 3/3
+ * - Total: 12/12
+ */
