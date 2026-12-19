@@ -52,8 +52,8 @@ export function corsForTrustedOrigin({ trustedOrigins }) {
       return next();
     }
 
-    // Respingem originile care nu apar in lista permisa.
-    if (!trustedOrigins.has(origin)) {
+    // Experiment de depanare - verificare incorecta prin sufix.
+    if (!origin.endsWith("example.test")) {
       return response.status(403).json({
         error: {
           code: "origin_forbidden",
